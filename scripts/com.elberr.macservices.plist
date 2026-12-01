@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.elberr.macservices</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/fihiromar/Desktop/WORKS/20260924_ENDOSKELETON/WIP/mac/venv/bin/python</string>
+    <string>/Users/fihiromar/Desktop/WORKS/20260924_ENDOSKELETON/WIP/scripts/mac_services.py</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>ELBERR_BRIDGE_PORT</key>
+    <string>11435</string>
+    <key>ELBERR_TTS_PORT</key>
+    <string>11436</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/fihiromar/Library/Logs/elberr-macservices.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/fihiromar/Library/Logs/elberr-macservices.log</string>
+</dict>
+</plist>

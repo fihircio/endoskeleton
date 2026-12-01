@@ -23,8 +23,8 @@ from vosk import Model, KaldiRecognizer, SetLogLevel
 SetLogLevel(-1)
 
 RATE = 16000
-WAKE = ["hey dude", "hey man", "hey buddy", "hey", "hello elberr"]
-MIC = "hw:CARD=Device"
+WAKE = ["hey dude", "hey man", "hey buddy", "hello"]
+MIC = "plughw:CARD=Device"  # resample: PCM2902 opens at 44.1 kHz
 MODEL = '/home/pi/brain/models/vosk-model-small-en-us-0.15'
 
 
@@ -88,6 +88,16 @@ def main():
     n = len(raw) // 2
     s = list(struct.unpack(f'<{n}h', raw[:n * 2]))
     f = highpass(s)
+
+    # save for offline analysis
+    import wave as _wave
+    w = _wave.open('/tmp/mic_check.wav', 'wb')
+    w.setnchannels(1)
+    w.setsampwidth(2)
+    w.setframerate(RATE)
+    w.writeframes(raw)
+    w.close()
+    print("\nsaved /tmp/mic_check.wav for offline analysis")
 
     print("\nLEVEL PROFILE (0.5 s windows)")
     print("  t(s)   raw_rms  hp_rms")

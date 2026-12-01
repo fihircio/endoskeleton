@@ -22,6 +22,8 @@ sudo apt-get install -y --no-install-recommends \
 sudo tee /etc/udev/rules.d/99-usb-audio.rules >/dev/null <<'EOF'
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0c45", ATTR{power/control}=="*", ATTR{power/control}="on"
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{power/control}=="*", ATTR{power/control}="on"
+# parent VIA hub too: suspending it wedges children audio endpoints
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="2109", ATTR{power/control}=="*", ATTR{power/control}="on"
 EOF
 
 echo "== 3. hostname -> humanoid-pi1 (spec section 4: .11) =="

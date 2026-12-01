@@ -307,9 +307,9 @@ def main():
                     ext_fresh = (now - mt) < 30
                     if mt != mood_mtime:
                         mood_mtime = mt
-                        m = open(mood_file).read().strip().split()[0]
-                        if m in MOODS:
-                            face.mood = m
+                        parts = open(mood_file).read().strip().split()
+                        if parts and parts[0] in MOODS:
+                            face.mood = parts[0]
                 except OSError:
                     pass
             if args.demo and not ext_fresh and now > next_switch:

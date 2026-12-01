@@ -8,12 +8,24 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+venv/
 
 # OS / editors
 .DS_Store
 .vscode/
 .idea/
 
-# Secrets / local overrides
+# Secrets / local overrides  (NEVER commit these)
 *.local.yaml
 .env
+secrets.h
+*.pem
+*.key
+
+# Large generated binaries - keep the repo lean; regenerate locally
+*.blend
+*.blend1
+*.onnx
+mac/venv/
+mac/voices/
+mac/backups/
