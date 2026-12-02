@@ -11,7 +11,11 @@ import time
 
 import pigpio
 
-TX, RX, BAUD = 26, 16, 9600
+# Follow the real link constants so a pin change cannot silently falsify a test.
+try:
+    from servo_link_pigpio import TX_GPIO as TX, RX_GPIO as RX, BAUD
+except ImportError:
+    TX, RX, BAUD = 23, 22, 9600
 
 
 def send(pi, text):

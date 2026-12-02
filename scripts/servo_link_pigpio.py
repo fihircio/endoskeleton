@@ -5,9 +5,16 @@ The Pi's 3.5" screen covers GPIO14/15, so the hardware UART is unavailable and
 every USB port is in use. This drives the bridge over two spare header pins
 using pigpio's bit-banged serial:
 
-    Pi pin 37 (GPIO26) TX  ->  Wemos D6 (GPIO12) RX
-    Pi pin 36 (GPIO16) RX  <-  Wemos D7 (GPIO13) TX
-    Pi pin 34/39 GND       --  Wemos GND
+    Pi pin 13 (GPIO27) TX  ->  Wemos D6 (GPIO12) RX
+    Pi pin 15 (GPIO22) RX  <-  Wemos D7 (GPIO13) TX
+    Pi pin 14 or 34 GND    --  Wemos GND
+
+    Pin history, so this is not rediscovered:
+      * 36/GPIO16 and 37/GPIO26 came first; both were then measured
+        electrically damaged - header bare, pull-up enabled, line still low,
+        while control pins read high. Do not use them.
+      * 16/GPIO23 was tried next but never carried a signal.
+      * 13/GPIO27 verified: ping returns pong and the neck moves.
 
 Measured on this robot: 9600 8N1, clean JSON both ways, ping round-trip ~30 ms.
 The protocol and the bridge's safety state machine are unchanged - this class
@@ -26,16 +33,20 @@ try:
 except ImportError:  # pragma: no cover
     pigpio = None
 
-TX_GPIO = 26   # header pin 37
-RX_GPIO = 16   # header pin 36
+TX_GPIO = 27   # header pin 13
+RX_GPIO = 22   # header pin 15
 BAUD = 9600
 
 
 class PigpioServoLink:
     """Same interface as ServoLink, but over pigpio bit-banged serial."""
 
-    def __init__(self, tx=TX_GPIO, rx=RX_GPIO, baud=BAUD, rate_hz=5.0,
+    def __init__(self, tx=TX_GPIO, rx=RX_GPIO, baud=BAUD, rate_hz=2.0,
                  status_timeout_s=3.0):
+        # 2 Hz, not 5 Hz: the bridge is half-duplex (SoftwareSerial cannot
+        # receive while it transmits its 1 Hz status), so every extra frame is
+        # another chance of a collision, which the bridge reports as
+        # "bad json". The 2 s command timeout is still met 4x over.
         self.tx = tx
         self.rx = rx
         self.baud = baud
@@ -55,6 +66,8 @@ class PigpioServoLink:
         self._reader = None
         self._keepalive = None
         self._buffer = bytearray()
+        self.error_count = 0
+        self._log = None   # set by the owner, e.g. voice_loop.log
 
     # -- connection -----------------------------------------------------
     def connect(self, reset_wait=0.0):
@@ -155,10 +168,20 @@ class PigpioServoLink:
             self.state = message["state"]
             self.positions = message.get("positions", {})
             self.last_status_at = time.time()
+            # A status means the link is healthy again: drop any stale error so
+            # the console does not show a fault that already recovered.
+            if self.last_error is not None and isinstance(self.last_error, str):
+                self.last_error = None
         elif "pong" in message:
             self.last_status_at = time.time()
         elif "error" in message:
             self.last_error = message["error"]
+            self.error_count = getattr(self, "error_count", 0) + 1
+            try:
+                self._log(f"bridge error: {message['error']} "
+                          f"(#{self.error_count})")
+            except Exception:
+                pass
 
     def _keepalive_loop(self):
         """Re-send the target so the bridge's 2 s timeout never fires."""

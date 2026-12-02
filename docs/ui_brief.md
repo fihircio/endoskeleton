@@ -162,8 +162,8 @@ path, so there is no new audio plumbing.
   | I2C SCL (PCA9685) | D1 | 5 | — |
   | OE (PCA9685) | D5 | 14 | — |
   | LED | D4 | 2 | — |
-  | link RX (from Pi) | D6 | 12 | pin 37 (GPIO26, TX) |
-  | link TX (to Pi) | D7 | 13 | pin 36 (GPIO16, RX) |
+  | link RX (from Pi) | D6 | 12 | pin 13 (GPIO27, TX) |
+  | link TX (to Pi) | D7 | 13 | pin 15 (GPIO22, RX) |
 
   Do **not** use the `servo_bridge_ss` variant's map (RX=D1/GPIO5, TX=D6,
   OE=D7) — that firmware is not flashed, and D1/D2 are the I2C bus, so moving

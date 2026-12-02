@@ -6,8 +6,8 @@
 // this board's D0/D1 are GPIO16/GPIO5, not the UART.
 //
 //   PCA9685:  SDA = D2 (GPIO4)   SCL = D1 (GPIO5)   OE = D5 (GPIO14)
-//   To  Pi:   RX  = D6 (GPIO12)  <-- Pi pin 37 (GPIO26, TX)
-//             TX  = D7 (GPIO13)  --> Pi pin 36 (GPIO16, RX)
+//   To  Pi:   RX  = D6 (GPIO12)  <-- Pi pin 13 (GPIO27, TX)
+//             TX  = D7 (GPIO13)  --> Pi pin 15 (GPIO22, RX)
 //   GND:      Pi pin 34/39       <-> Wemos GND
 //
 // Role: low-level servo driver behind a newline-JSON serial protocol.

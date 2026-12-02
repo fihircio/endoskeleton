@@ -50,7 +50,11 @@ MAX_BODY = 64 * 1024
 # A typed line older than this must NOT execute: the browser may have given up
 # and the user has moved on. Without this a slow turn could run a stale
 # command long after the console stopped waiting (observed ~15 s late).
-MAX_JOB_AGE_S = float(os.environ.get("ELBERR_UI_JOB_MAX_AGE", "8"))
+# A motion command is still meaningful after a few seconds, and a user often
+# clicks centre/down/left/right in quick succession - each one speaks a short
+# reply, so the last can wait ~15 s. 8 s dropped those; 20 s keeps a burst
+# intact while still discarding genuinely stale intent.
+MAX_JOB_AGE_S = float(os.environ.get("ELBERR_UI_JOB_MAX_AGE", "20"))
 QUEUE_MAX = 4          # keep the newest lines; a backlog is never useful
 TOKEN_FILE = os.path.expanduser("~/brain/ui_token")
 UI_TOKEN = os.environ.get("ELBERR_UI_TOKEN", "")

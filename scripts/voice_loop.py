@@ -1059,6 +1059,7 @@ def _servo_connect():
         try:
             from servo_link_pigpio import PigpioServoLink
             link = PigpioServoLink()
+            link._log = log            # surface bridge errors in the journal
             link.connect()
             # The bridge reports status at 1 Hz, so wait for the first message
             # before deciding it is silent (0.5 s was too short and closed a
